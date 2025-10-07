@@ -1,26 +1,30 @@
-import Header from "./components/shared/Header";
-import Hero from "./components/shared/Hero";
-import ProductList from "./components/shared/ProductList";
-import Team from "./components/shared/Team";
-import Contact from "./components/shared/Contact";
-import Footer from "./components/shared/Footer";
+import React from "react";
 import "./App.css";
+import Home from "./components/Pages";
+import Books from "./components/Pages/books";
+import Teams from "./components/Pages/Team";
+import Contacts from "./components/Pages/contact";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    // Component: RootLayout, // pakai layout biar Header dan Outlet tampil di semua halaman
+    children: [
+      { index: true, Component: Home },
+      { path: "books", Component: Books },
+      { path: "team", Component: Teams },
+      { path: "contact", Component: Contacts },
+    ],
+  },
+]);
 
 function App() {
   return (
-    <>
-    <Header />
-
-    <Hero />
-
-    <ProductList />
-
-    <Team />
-
-    <Contact />     
-
-    <Footer />
-    </>
+    <div className="container">
+      <RouterProvider router={router} />
+    </div>
   );
 }
 
